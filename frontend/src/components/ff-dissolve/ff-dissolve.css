@@ -1,0 +1,10 @@
+/*
+ * ff-dissolve.css
+ * El wrapper en sí no tiene estilos visibles — el efecto ocurre
+ * en un canvas overlay fijo añadido al <body>.
+ * Solo aseguramos que el host actúe como un layout container neutro.
+ */
+ff-dissolve {
+    display: contents;
+    /* no crea caja propia — el hijo mantiene su layout */
+}

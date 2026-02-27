@@ -1,0 +1,120 @@
+/* ── Card base ─────────────────────────────────────────────── */
+.ff-creature-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ff-spacing-md);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    border-color: var(--type-color, var(--ff-white));
+    height: 100%;
+}
+
+.ff-creature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4),
+        0 0 0 1px var(--type-color, var(--ff-crystal));
+}
+
+/* ── Deleting state ────────────────────────────────────────── */
+.ff-creature-card--deleting {
+    opacity: 0.5;
+    pointer-events: none;
+    animation: ff-blink 0.6s step-start infinite;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.ff-creature-card__header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ff-spacing-sm);
+}
+
+.ff-creature-card__sprite {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 4px var(--type-color, rgba(126, 200, 227, 0.5)));
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.ff-creature-card:hover .ff-creature-card__sprite {
+    filter: drop-shadow(0 0 8px var(--type-color, rgba(126, 200, 227, 0.8)));
+    transform: scale(1.12);
+}
+
+.ff-creature-card__sprite-svg,
+.ff-creature-card__sprite svg,
+.ff-creature-card__sprite-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.ff-creature-card__sprite-img {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+.ff-creature-card__identity {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.ff-creature-card__name {
+    font-size: var(--ff-font-size-base);
+    color: var(--ff-white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ff-creature-card__type-badge {
+    display: inline-block;
+    font-size: 6px;
+    padding: 2px 6px;
+    border: 1px solid currentColor;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: var(--ff-font);
+}
+
+/* ── Stat bars ──────────────────────────────────────────────── */
+.ff-creature-card__stats {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--ff-spacing-sm) 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── Description ────────────────────────────────────────────── */
+.ff-creature-card__desc {
+    font-size: var(--ff-font-size-sm);
+    color: rgba(240, 240, 240, 0.6);
+    line-height: 1.9;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ── Actions ────────────────────────────────────────────────── */
+.ff-creature-card__actions {
+    display: flex;
+    gap: var(--ff-spacing-sm);
+    margin-top: auto;
+}
+
+.ff-creature-card__actions .ff-btn {
+    flex: 1;
+}

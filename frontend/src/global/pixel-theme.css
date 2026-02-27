@@ -1,0 +1,839 @@
+/*
+ * pixel-theme.css — Sistema de Diseño Pixel-Remaster
+ * Crystal Bestiary & Party Manager / Final Fantasy
+ *
+ * Importar después de app.css (que define las variables :root)
+ */
+
+/* ══════════════════════════════════════════════════════════════
+   TIPOGRAFÍA
+══════════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* ══════════════════════════════════════════════════════════════
+   GRID & LAYOUT HELPERS
+══════════════════════════════════════════════════════════════ */
+.ff-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--ff-spacing-lg);
+}
+
+.ff-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ff-spacing-md);
+}
+
+.ff-col-auto {
+    flex: 1 1 auto;
+}
+
+.ff-col-fill {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PANELES
+══════════════════════════════════════════════════════════════ */
+.ff-panel {
+    background: rgba(10, 14, 42, 0.88);
+    border: var(--ff-border);
+    outline: var(--ff-border-inner);
+    outline-offset: -6px;
+    padding: var(--ff-spacing-md);
+    font-family: var(--ff-font);
+    color: var(--ff-white);
+    position: relative;
+}
+
+.ff-panel--gold {
+    border-color: var(--ff-gold);
+    outline-color: rgba(255, 215, 0, 0.2);
+}
+
+.ff-panel--crystal {
+    border-color: var(--ff-crystal);
+    outline-color: rgba(126, 200, 227, 0.2);
+}
+
+.ff-panel--glow {
+    box-shadow: 0 0 24px rgba(126, 200, 227, 0.15),
+        inset 0 0 32px rgba(10, 14, 42, 0.4);
+}
+
+/* Corner decorations (pixel art corners) */
+.ff-panel--decorated::before,
+.ff-panel--decorated::after {
+    content: '✦';
+    position: absolute;
+    color: var(--ff-gold);
+    font-size: 8px;
+    opacity: 0.6;
+}
+
+.ff-panel--decorated::before {
+    top: 6px;
+    left: 8px;
+}
+
+.ff-panel--decorated::after {
+    top: 6px;
+    right: 8px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BOTONES
+══════════════════════════════════════════════════════════════ */
+.ff-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: var(--ff-font);
+    font-size: var(--ff-font-size-sm);
+    color: var(--ff-white);
+    background: var(--ff-blue-mid);
+    border: var(--ff-border);
+    padding: var(--ff-spacing-sm) var(--ff-spacing-md);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease,
+        transform 0.1s ease, box-shadow 0.15s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    text-decoration: none;
+    line-height: 1;
+    -webkit-font-smoothing: none;
+}
+
+.ff-btn:hover {
+    background: var(--ff-blue-light);
+    color: var(--ff-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(126, 200, 227, 0.25),
+        0 0 0 1px rgba(255, 215, 0, 0.3);
+}
+
+.ff-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.ff-btn:focus {
+    outline: 2px solid var(--ff-gold);
+    outline-offset: 2px;
+}
+
+/* Variants */
+.ff-btn--sm {
+    font-size: 7px;
+    padding: 5px 8px;
+}
+
+.ff-btn--lg {
+    font-size: var(--ff-font-size-base);
+    padding: var(--ff-spacing-md) var(--ff-spacing-xl);
+}
+
+.ff-btn--gold {
+    background: rgba(255, 215, 0, 0.12);
+    border-color: var(--ff-gold);
+    color: var(--ff-gold);
+}
+
+.ff-btn--gold:hover {
+    background: var(--ff-gold);
+    color: var(--ff-blue-dark);
+}
+
+.ff-btn--danger {
+    background: rgba(232, 76, 76, 0.12);
+    border-color: var(--ff-red);
+    color: var(--ff-red);
+}
+
+.ff-btn--danger:hover {
+    background: var(--ff-red);
+    color: var(--ff-white);
+}
+
+.ff-btn--crystal {
+    background: rgba(126, 200, 227, 0.1);
+    border-color: var(--ff-crystal);
+    color: var(--ff-crystal);
+}
+
+.ff-btn--crystal:hover {
+    background: var(--ff-crystal);
+    color: var(--ff-blue-dark);
+}
+
+.ff-btn--ghost {
+    background: transparent;
+    border-color: rgba(240, 240, 240, 0.3);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BADGE / PILL
+══════════════════════════════════════════════════════════════ */
+.ff-badge {
+    display: inline-block;
+    font-family: var(--ff-font);
+    font-size: 6px;
+    padding: 3px 6px;
+    border: 1px solid currentColor;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+.ff-badge--active {
+    color: var(--ff-green);
+    background: rgba(76, 175, 110, 0.12);
+}
+
+.ff-badge--warrior {
+    color: #e87c4c;
+    background: rgba(232, 124, 76, 0.12);
+}
+
+.ff-badge--mage {
+    color: var(--ff-crystal);
+    background: rgba(126, 200, 227, 0.12);
+}
+
+.ff-badge--healer {
+    color: var(--ff-green);
+    background: rgba(76, 175, 110, 0.12);
+}
+
+.ff-badge--thief {
+    color: var(--ff-gold);
+    background: rgba(255, 215, 0, 0.12);
+}
+
+.ff-badge--summoner {
+    color: #b07ee3;
+    background: rgba(176, 126, 227, 0.12);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   INPUTS / FORMS
+══════════════════════════════════════════════════════════════ */
+.ff-input,
+.ff-select,
+.ff-textarea {
+    width: 100%;
+    background: rgba(10, 14, 42, 0.75);
+    border: var(--ff-border);
+    color: var(--ff-white);
+    font-family: var(--ff-font);
+    font-size: var(--ff-font-size-sm);
+    padding: var(--ff-spacing-sm) var(--ff-spacing-md);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.ff-input:focus,
+.ff-select:focus,
+.ff-textarea:focus {
+    border-color: var(--ff-gold);
+    box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2);
+}
+
+.ff-input::placeholder {
+    color: rgba(240, 240, 240, 0.3);
+}
+
+.ff-select option {
+    background: var(--ff-blue-dark);
+    color: var(--ff-white);
+}
+
+.ff-label {
+    font-family: var(--ff-font);
+    font-size: var(--ff-font-size-sm);
+    color: var(--ff-crystal);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: var(--ff-spacing-xs);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   STAT BARS
+══════════════════════════════════════════════════════════════ */
+.ff-stat-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--ff-spacing-sm);
+    font-size: var(--ff-font-size-sm);
+}
+
+.ff-stat-bar__label {
+    width: 32px;
+    color: rgba(240, 240, 240, 0.6);
+    flex-shrink: 0;
+}
+
+.ff-stat-bar__track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.ff-stat-bar__fill {
+    height: 100%;
+    transition: width 0.4s ease;
+    image-rendering: pixelated;
+}
+
+.ff-stat-bar__fill--hp {
+    background: var(--ff-green);
+}
+
+.ff-stat-bar__fill--mp {
+    background: var(--ff-crystal);
+}
+
+.ff-stat-bar__fill--atk {
+    background: var(--ff-red);
+}
+
+.ff-stat-bar__fill--def {
+    background: var(--ff-gold);
+}
+
+.ff-stat-bar__fill--str {
+    background: #e87c4c;
+}
+
+.ff-stat-bar__fill--mag {
+    background: #b07ee3;
+}
+
+.ff-stat-bar__value {
+    width: 28px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PAGINATION
+══════════════════════════════════════════════════════════════ */
+.ff-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ff-spacing-sm);
+    margin-top: var(--ff-spacing-xl);
+    font-family: var(--ff-font);
+    font-size: var(--ff-font-size-sm);
+}
+
+.ff-pagination__info {
+    color: rgba(240, 240, 240, 0.5);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SEARCH BAR
+══════════════════════════════════════════════════════════════ */
+.ff-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.ff-search__icon {
+    position: absolute;
+    left: var(--ff-spacing-sm);
+    color: var(--ff-crystal);
+    font-size: var(--ff-font-size-sm);
+    pointer-events: none;
+}
+
+.ff-search__input {
+    padding-left: calc(var(--ff-spacing-sm) * 2 + 1em);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ANIMACIONES
+══════════════════════════════════════════════════════════════ */
+@keyframes ff-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ff-slide-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes ff-blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes ff-glow-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 8px rgba(126, 200, 227, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 24px rgba(126, 200, 227, 0.6);
+    }
+}
+
+@keyframes crystal-pulse {
+    from {
+        opacity: 0.5;
+        text-shadow: 0 0 4px var(--ff-crystal);
+    }
+
+    to {
+        opacity: 1;
+        text-shadow: 0 0 20px var(--ff-crystal);
+    }
+}
+
+.ff-animate-in {
+    animation: ff-fade-in 0.25s ease both;
+}
+
+.ff-animate-slide {
+    animation: ff-slide-in-left 0.25s ease both;
+}
+
+.ff-blink {
+    animation: ff-blink 1s step-start infinite;
+}
+
+/* Staggered children */
+.ff-stagger>*:nth-child(1) {
+    animation-delay: 0.00s;
+}
+
+.ff-stagger>*:nth-child(2) {
+    animation-delay: 0.05s;
+}
+
+.ff-stagger>*:nth-child(3) {
+    animation-delay: 0.10s;
+}
+
+.ff-stagger>*:nth-child(4) {
+    animation-delay: 0.15s;
+}
+
+.ff-stagger>*:nth-child(5) {
+    animation-delay: 0.20s;
+}
+
+.ff-stagger>*:nth-child(6) {
+    animation-delay: 0.25s;
+}
+
+.ff-stagger>*:nth-child(7) {
+    animation-delay: 0.30s;
+}
+
+.ff-stagger>*:nth-child(8) {
+    animation-delay: 0.35s;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ESTADOS: LOADING / EMPTY / ERROR
+══════════════════════════════════════════════════════════════ */
+.ff-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ff-spacing-md);
+    padding: var(--ff-spacing-xl) 0;
+    color: var(--ff-crystal);
+    font-size: var(--ff-font-size-sm);
+    animation: crystal-pulse 1.2s ease-in-out infinite alternate;
+}
+
+.ff-empty {
+    text-align: center;
+    padding: var(--ff-spacing-xl) 0;
+    color: rgba(240, 240, 240, 0.35);
+    font-size: var(--ff-font-size-sm);
+    letter-spacing: 1px;
+}
+
+.ff-error {
+    background: rgba(232, 76, 76, 0.1);
+    border: 1px solid var(--ff-red);
+    color: var(--ff-red);
+    padding: var(--ff-spacing-sm) var(--ff-spacing-md);
+    font-size: var(--ff-font-size-sm);
+    margin-bottom: var(--ff-spacing-md);
+    animation: ff-fade-in 0.2s ease;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   DIVIDER
+══════════════════════════════════════════════════════════════ */
+.ff-divider {
+    border: none;
+    border-top: var(--ff-border);
+    margin: var(--ff-spacing-lg) 0;
+    opacity: 0.4;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SECTION TITLE
+══════════════════════════════════════════════════════════════ */
+.ff-section-title {
+    font-size: var(--ff-font-size-base);
+    color: var(--ff-crystal);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: var(--ff-spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--ff-spacing-sm);
+}
+
+.ff-section-title::before,
+.ff-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(126, 200, 227, 0.4));
+}
+
+.ff-section-title::after {
+    background: linear-gradient(to left, transparent, rgba(126, 200, 227, 0.4));
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PAGE HEADER
+══════════════════════════════════════════════════════════════ */
+.ff-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--ff-spacing-md);
+    margin-bottom: var(--ff-spacing-xl);
+    padding-bottom: var(--ff-spacing-md);
+    border-bottom: var(--ff-border);
+}
+
+.ff-page-title {
+    font-size: var(--ff-font-size-xl);
+    color: var(--ff-gold);
+    text-shadow: 0 0 16px rgba(255, 215, 0, 0.4);
+    letter-spacing: 3px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE UTILS
+══════════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+    .ff-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ff-page-title {
+        font-size: var(--ff-font-size-lg);
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FASE 5 — POLISH
+
+   1. Custom pixel cursor
+   2. Animaciones de entrada adicionales
+   3. Accesibilidad: focus-visible, skip-link, contraste
+   4. Reduced-motion fallback
+══════════════════════════════════════════════════════════════ */
+
+/* ── 1. Cursor pixel personalizado ────────────────────────────
+   Usamos un puntero SVG pixel-art 16×16 como cursor de mano.
+   Fallback: pointer (mano nativa del OS)
+──────────────────────────────────────────────────────────── */
+:root {
+    --ff-cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='2' height='12' fill='%23fff'/%3E%3Crect x='4' y='2' width='2' height='4' fill='%23fff'/%3E%3Crect x='6' y='2' width='2' height='4' fill='%23fff'/%3E%3Crect x='8' y='2' width='2' height='4' fill='%23fff'/%3E%3Crect x='4' y='6' width='8' height='6' fill='%23fff'/%3E%3Crect x='4' y='12' width='8' height='2' fill='%23fff'/%3E%3Crect x='2' y='0' width='2' height='12' fill='%237ec8e3'/%3E%3Crect x='3' y='1' width='1' height='10' fill='%23fff'/%3E%3Crect x='4' y='3' width='6' height='1' fill='%23fff'/%3E%3Crect x='4' y='7' width='7' height='4' fill='%237ec8e3'/%3E%3C/svg%3E") 2 0;
+
+    --ff-cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='20' shape-rendering='crispEdges'%3E%3Crect x='4' y='0'  width='2' height='8' fill='%23ffd700'/%3E%3Crect x='6' y='2'  width='2' height='8' fill='%23ffd700'/%3E%3Crect x='8' y='2'  width='2' height='8' fill='%23ffd700'/%3E%3Crect x='10' y='4' width='2' height='8' fill='%23ffd700'/%3E%3Crect x='2'  y='8' width='2' height='2' fill='%23ffd700'/%3E%3Crect x='2'  y='10' width='10' height='8' fill='%23ffd700'/%3E%3Crect x='2'  y='18' width='10' height='2' fill='%23b8860b'/%3E%3Crect x='12' y='10' width='2' height='8' fill='%23ffd700'/%3E%3Crect x='3'  y='9' width='8' height='1' fill='%23fff'/%3E%3C/svg%3E") 4 0;
+}
+
+/* Apply pixel cursor globally */
+body,
+html {
+    cursor: var(--ff-cursor-default), default;
+}
+
+/* Golden hand cursor on all interactive elements */
+a,
+button,
+.ff-btn,
+[role="button"],
+[role="tab"],
+label[for],
+select,
+.ff-party__roster-card[draggable],
+.ff-party__slot[draggable],
+.ff-character-card--compact {
+    cursor: var(--ff-cursor-pointer), pointer;
+}
+
+/* Keep text cursor in inputs */
+input[type="text"],
+input[type="search"],
+input[type="number"],
+textarea {
+    cursor: text !important;
+}
+
+/* ── 2. Animaciones de entrada adicionales ────────────────────── */
+
+/* Pixel slide-up con bounce — para modales y tooltips */
+@keyframes ff-pixel-slide-up {
+    0% {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+
+    80% {
+        transform: translateY(2px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Pixel pop-in — para badges y elementos pequeños */
+@keyframes ff-pixel-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    70% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Scan-line shimmer — para stat bars al cargarse */
+@keyframes ff-scanline {
+    from {
+        background-position: -200% 0;
+    }
+
+    to {
+        background-position: 200% 0;
+    }
+}
+
+/* Crystal sparkle — aparición parpadeante tipo FF texto de batalla */
+@keyframes ff-letter-appear {
+    0% {
+        opacity: 0;
+        filter: brightness(4);
+    }
+
+    40% {
+        opacity: 1;
+        filter: brightness(2);
+    }
+
+    100% {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+/* Page-level enter — usado en app-main */
+@keyframes ff-page-enter {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Utility classes */
+.ff-animate-pop {
+    animation: ff-pixel-pop 0.3s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+.ff-animate-slide-up {
+    animation: ff-pixel-slide-up 0.35s ease both;
+}
+
+.ff-animate-page {
+    animation: ff-page-enter 0.3s ease both;
+}
+
+/* Shimmer overlay on .ff-stat-bar__fill after load */
+.ff-stat-bar__fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.35) 50%,
+            transparent 100%);
+    background-size: 200% 100%;
+    animation: ff-scanline 1.2s ease 0.3s 1 both;
+}
+
+.ff-stat-bar__track {
+    position: relative;
+}
+
+.ff-stat-bar__fill {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Stagger extended to 12 children */
+.ff-stagger>*:nth-child(9) {
+    animation-delay: 0.40s;
+}
+
+.ff-stagger>*:nth-child(10) {
+    animation-delay: 0.45s;
+}
+
+.ff-stagger>*:nth-child(11) {
+    animation-delay: 0.50s;
+}
+
+.ff-stagger>*:nth-child(12) {
+    animation-delay: 0.55s;
+}
+
+/* ── 3. Accesibilidad — Focus, Skip-link, Contraste ─────────────── */
+
+/* Skip to main content (visible on Tab) */
+.ff-skip-link {
+    position: fixed;
+    top: -100px;
+    left: var(--ff-spacing-md);
+    z-index: 99999;
+    background: var(--ff-gold);
+    color: var(--ff-blue-dark);
+    font-family: var(--ff-font);
+    font-size: var(--ff-font-size-sm);
+    padding: var(--ff-spacing-sm) var(--ff-spacing-md);
+    border: 2px solid var(--ff-blue-dark);
+    text-decoration: none;
+    transition: top 0.15s ease;
+}
+
+.ff-skip-link:focus {
+    top: var(--ff-spacing-md);
+}
+
+/* Enhanced focus ring (WCAG 2.4.11 – Focus Appearance) */
+*:focus-visible {
+    outline: 2px solid var(--ff-gold);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.2);
+}
+
+/* Remove default focus ring when not keyboard navigating */
+*:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Color contrast helpers 
+   Panel text: var(--ff-white) on rgba(10,14,42) → ratio ~14:1 ✓
+   Gold on dark: #ffd700 on #0a0e2a → ratio ~12.7:1 ✓
+   Crystal on dark: #7ec8e3 on #0a0e2a → ratio ~8.4:1 ✓
+   Red on dark: var(--ff-red) #e84c4c on #0a0e2a → ratio ~5.5:1 ✓
+*/
+
+/* Ensure error messages have sufficient contrast */
+.ff-form__error-msg {
+    color: #ff6b6b;
+}
+
+/* AA on dark background */
+
+/* ── 4. Reduced Motion ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    /* Keep dissolve but instant */
+    .ff-stat-bar__fill::after {
+        animation: none;
+    }
+}
+
+/* ── 5. Print styles (bonus) ─────────────────────────────────────── */
+@media print {
+
+    .ff-navbar,
+    .ff-btn,
+    .ff-pagination,
+    .ff-modal-overlay {
+        display: none !important;
+    }
+
+    .ff-panel {
+        border: 1px solid #000;
+        background: white !important;
+        color: black !important;
+    }
+}

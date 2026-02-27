@@ -1,0 +1,189 @@
+.ff-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--ff-spacing-sm) var(--ff-spacing-xl);
+    position: sticky;
+    top: 0;
+    z-index: var(--ff-z-navbar);
+    background: rgba(10, 14, 42, 0.97) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    outline-offset: 0;
+}
+
+/* ── Brand ─────────────────────────────────────────────────── */
+.ff-navbar__brand {
+    flex-shrink: 0;
+}
+
+.ff-navbar__logo-link {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: var(--ff-spacing-sm);
+}
+
+.ff-navbar__title {
+    font-family: var(--ff-font);
+    font-size: var(--ff-font-size-lg);
+    color: var(--ff-gold);
+    text-shadow: 0 0 16px rgba(255, 215, 0, 0.5);
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.ff-navbar__crystal {
+    color: var(--ff-crystal);
+    font-size: var(--ff-font-size-lg);
+    animation: crystal-pulse 2.5s ease-in-out infinite alternate;
+    display: inline-block;
+}
+
+.ff-navbar__crystal:last-child {
+    animation-delay: 1.25s;
+}
+
+/* ── Desktop links ──────────────────────────────────────────── */
+.ff-navbar__links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: var(--ff-spacing-lg);
+    margin: 0;
+    padding: 0;
+}
+
+/* Desktop nav links (native <a> with .ff-navbar__link) */
+.ff-navbar__link,
+.ff-navbar__links a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--ff-font);
+    font-size: var(--ff-font-size-sm);
+    color: rgba(240, 240, 240, 0.65);
+    padding: var(--ff-spacing-xs) var(--ff-spacing-sm);
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, text-shadow 0.15s ease;
+    white-space: nowrap;
+}
+
+.ff-navbar__link:hover,
+.ff-navbar__links a:hover {
+    color: var(--ff-gold);
+    border-bottom-color: rgba(255, 215, 0, 0.4);
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+/* active class (current route) */
+.ff-navbar__link--active,
+.ff-navbar__link.ff-navbar__link--active {
+    color: var(--ff-gold) !important;
+    border-bottom-color: var(--ff-gold) !important;
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+}
+
+.ff-navbar__link-icon {
+    font-size: 1rem;
+}
+
+/* ── Burger ─────────────────────────────────────────────────── */
+.ff-navbar__burger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1;
+}
+
+.ff-navbar__burger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--ff-white);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.ff-navbar__burger--open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.ff-navbar__burger--open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.ff-navbar__burger--open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Mobile drawer ──────────────────────────────────────────── */
+.ff-navbar__drawer {
+    display: none;
+    opacity: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(10, 14, 42, 0.98);
+    border-bottom: var(--ff-border);
+    padding: var(--ff-spacing-md);
+    flex-direction: column;
+    gap: var(--ff-spacing-sm);
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.ff-navbar__drawer--open {
+    opacity: 1;
+    pointer-events: auto;
+    animation: ff-fade-in 0.2s ease;
+}
+
+.ff-navbar__drawer-link,
+.ff-navbar__drawer a {
+    font-family: var(--ff-font);
+    font-size: var(--ff-font-size-sm);
+    color: var(--ff-white);
+    text-decoration: none;
+    display: block;
+    padding: var(--ff-spacing-sm) var(--ff-spacing-md);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--ff-transition);
+}
+
+.ff-navbar__drawer-link:hover,
+.ff-navbar__drawer a:hover {
+    color: var(--ff-gold);
+    border-color: var(--ff-gold);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .ff-navbar {
+        padding: var(--ff-spacing-sm) var(--ff-spacing-md);
+    }
+
+    .ff-navbar__links {
+        display: none;
+    }
+
+    .ff-navbar__burger {
+        display: flex;
+    }
+
+    .ff-navbar__drawer {
+        display: flex;
+    }
+
+    .ff-navbar__title {
+        font-size: 11px;
+    }
+}

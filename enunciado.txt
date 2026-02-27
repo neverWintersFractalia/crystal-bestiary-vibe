@@ -1,0 +1,8 @@
+Final Fantasy: "The Crystal Bestiary & Party Manager"
+Frontend: Stencil 
+Backend: Scala (Play) 
+BBDD: SQLite
+Estilo: Classic Pixel-Remaster. Fondo azul degradado, bordes blancos dobles y cursor de mano.
+Objetivo: Gestor de equipo (Party) y catálogo de criaturas.
+Acción: Reclutar personajes, asignar roles y organizar el equipo activo en la BBDD.
+Reto Vibe: Efecto visual de "disolución" (fade-out con ruido) al eliminar una entidad.

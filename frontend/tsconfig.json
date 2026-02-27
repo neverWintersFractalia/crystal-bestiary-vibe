@@ -1,0 +1,33 @@
+{
+    "compilerOptions": {
+        "allowSyntheticDefaultImports": true,
+        "allowUnreachableCode": false,
+        "declaration": false,
+        "experimentalDecorators": true,
+        "lib": [
+            "es2020",
+            "dom"
+        ],
+        "moduleResolution": "node",
+        "module": "esnext",
+        "noImplicitAny": true,
+        "noImplicitReturns": true,
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
+        "outDir": "dist",
+        "sourceMap": true,
+        "strict": false,
+        "target": "es2017",
+        "jsx": "react",
+        "jsxFactory": "h"
+    },
+    "include": [
+        "src"
+    ],
+    "exclude": [
+        "node_modules",
+        "dist",
+        "loader",
+        ".stencil"
+    ]
+}

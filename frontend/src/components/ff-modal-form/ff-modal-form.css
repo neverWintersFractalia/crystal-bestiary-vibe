@@ -1,0 +1,131 @@
+/* ── Overlay ─────────────────────────────────────────────────── */
+.ff-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--ff-z-modal);
+    padding: var(--ff-spacing-md);
+    animation: ff-fade-in 0.2s ease;
+}
+
+/* ── Modal box ───────────────────────────────────────────────── */
+.ff-modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: ff-fade-in 0.25s ease both, ff-slide-in-left 0.25s ease both;
+}
+
+/* ── Title bar ───────────────────────────────────────────────── */
+.ff-modal__titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--ff-spacing-md);
+    padding-bottom: var(--ff-spacing-sm);
+    border-bottom: var(--ff-border);
+    flex-shrink: 0;
+}
+
+.ff-modal__title {
+    font-size: var(--ff-font-size-lg);
+    color: var(--ff-gold);
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+    letter-spacing: 2px;
+}
+
+.ff-modal__close {
+    background: none;
+    border: 1px solid rgba(240, 76, 76, 0.4);
+    color: var(--ff-red);
+    font-size: var(--ff-font-size-sm);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--ff-transition);
+    font-family: var(--ff-font);
+    flex-shrink: 0;
+}
+
+.ff-modal__close:hover {
+    background: var(--ff-red);
+    color: var(--ff-white);
+}
+
+/* ── Form body ───────────────────────────────────────────────── */
+.ff-form__body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--ff-spacing-md) var(--ff-spacing-lg);
+    overflow-y: auto;
+    padding: var(--ff-spacing-xs) var(--ff-spacing-xs) var(--ff-spacing-md);
+    /* Scroll padding so error messages don't get cut */
+    padding-right: var(--ff-spacing-md);
+}
+
+/* Full-width for textarea and text fields */
+.ff-form__body>.ff-form__field:has(textarea),
+.ff-form__body>.ff-form__field:first-child {
+    grid-column: 1 / -1;
+}
+
+/* ── Individual field ────────────────────────────────────────── */
+.ff-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ff-spacing-xs);
+}
+
+.ff-form__field--error .ff-input,
+.ff-form__field--error .ff-select,
+.ff-form__field--error .ff-textarea {
+    border-color: var(--ff-red) !important;
+    box-shadow: 0 0 0 2px rgba(232, 76, 76, 0.2);
+}
+
+.ff-form__required {
+    color: var(--ff-red);
+}
+
+.ff-form__error-msg {
+    font-size: 7px;
+    color: var(--ff-red);
+    font-family: var(--ff-font);
+    animation: ff-fade-in 0.15s ease;
+}
+
+/* ── Actions ─────────────────────────────────────────────────── */
+.ff-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--ff-spacing-sm);
+    padding-top: var(--ff-spacing-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+    .ff-form__body {
+        grid-template-columns: 1fr;
+    }
+
+    .ff-modal__actions {
+        flex-direction: column-reverse;
+    }
+
+    .ff-modal__actions .ff-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

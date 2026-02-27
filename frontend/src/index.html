@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+  <title>Crystal Bestiary &amp; Party Manager — Final Fantasy</title>
+  <meta name="description"
+    content="Final Fantasy Crystal Bestiary and Party Manager — manage your team and creature catalogue with a classic Pixel-Remaster style." />
+  <meta name="theme-color" content="#0a0e2a" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Crystal Bestiary &amp; Party Manager" />
+  <meta property="og:description" content="Final Fantasy Pixel-Remaster style creature &amp; party manager." />
+  <meta property="og:type" content="website" />
+
+  <!-- Apple -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- Preload critical font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Pixel-Remaster design system (copied to /global/ by stencil) -->
+  <link rel="stylesheet" href="/global/pixel-theme.css" />
+
+  <!-- API base: localhost:9000 in dev, /api when behind proxy (Docker) -->
+  <script>
+    (function () {
+      var origin = window.location.origin || '';
+      window.__API_BASE__ = (origin.indexOf('localhost') !== -1 || origin.indexOf('127.0.0.1') !== -1)
+        ? 'http://localhost:9000/api'
+        : '/api';
+    })();
+  </script>
+
+  <script type="module" src="/build/crystal-bestiary.esm.js"></script>
+  <script nomodule src="/build/crystal-bestiary.js"></script>
+  <link rel="stylesheet" href="/build/crystal-bestiary.css" />
+</head>
+
+<body>
+  <!-- Accessibility: skip navigation link (visible on keyboard Tab) -->
+  <a class="ff-skip-link" href="#main-content">Skip to content</a>
+  <app-root></app-root>
+</body>
+
+</html>

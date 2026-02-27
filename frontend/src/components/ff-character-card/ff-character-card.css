@@ -1,0 +1,142 @@
+/* ── Full card ────────────────────────────────────────────── */
+.ff-character-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ff-spacing-md);
+    height: 100%;
+    border-color: var(--role-color, var(--ff-white));
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ff-character-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4),
+        0 0 0 1px var(--role-color, var(--ff-crystal));
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.ff-character-card__header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ff-spacing-sm);
+    position: relative;
+}
+
+.ff-character-card__icon-wrap {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    flex-shrink: 0;
+}
+
+.ff-character-card__icon {
+    font-size: 1.6rem;
+}
+
+.ff-character-card__identity {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+}
+
+.ff-character-card__name {
+    font-size: var(--ff-font-size-base);
+    color: var(--ff-white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ff-character-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--ff-spacing-sm);
+}
+
+.ff-character-card__role-badge {
+    font-size: 6px;
+    padding: 2px 6px;
+    border: 1px solid currentColor;
+    font-family: var(--ff-font);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ff-character-card__level {
+    font-size: var(--ff-font-size-sm);
+    color: var(--ff-gold);
+}
+
+.ff-character-card__in-party-badge {
+    font-size: 6px;
+    padding: 2px 5px;
+    background: rgba(76, 175, 110, 0.2);
+    border: 1px solid var(--ff-green);
+    color: var(--ff-green);
+    font-family: var(--ff-font);
+    letter-spacing: 1px;
+    flex-shrink: 0;
+    align-self: flex-start;
+}
+
+/* ── Stats ───────────────────────────────────────────────────── */
+.ff-character-card__stats {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: var(--ff-spacing-sm);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   COMPACT MODE (used in party slots)
+═══════════════════════════════════════════════════════════════ */
+.ff-character-card--compact {
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    gap: 6px;
+    cursor: grab;
+}
+
+.ff-character-card--compact:active {
+    cursor: grabbing;
+}
+
+.ff-character-card__compact-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ff-character-card__compact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.ff-character-card--compact .ff-character-card__name {
+    font-size: var(--ff-font-size-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ff-character-card--compact .ff-character-card__role-badge {
+    font-size: 5px;
+}
+
+.ff-character-card__mini-stats {
+    display: flex;
+    gap: var(--ff-spacing-sm);
+    font-size: 6px;
+    font-family: var(--ff-font);
+}

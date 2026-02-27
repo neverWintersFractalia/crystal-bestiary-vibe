@@ -1,0 +1,78 @@
+.ff-bestiary {
+    padding-bottom: var(--ff-spacing-xl);
+}
+
+/* ── Toolbar ──────────────────────────────────────────────────── */
+.ff-bestiary__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--ff-spacing-md);
+    margin-bottom: var(--ff-spacing-lg);
+    padding: var(--ff-spacing-md);
+    background: rgba(10, 14, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ff-bestiary__search {
+    flex: 1 1 220px;
+}
+
+.ff-bestiary__filter {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 0 1 160px;
+}
+
+.ff-bestiary__select {
+    height: 38px;
+    cursor: pointer;
+}
+
+/* ── Results meta ─────────────────────────────────────────────── */
+.ff-bestiary__count {
+    font-size: var(--ff-font-size-sm);
+    color: rgba(240, 240, 240, 0.45);
+    margin-bottom: var(--ff-spacing-md);
+    letter-spacing: 1px;
+}
+
+.ff-bestiary__count strong {
+    color: var(--ff-crystal);
+}
+
+/* ── Card grid ────────────────────────────────────────────────── */
+.ff-bestiary__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--ff-spacing-lg);
+}
+
+@media (max-width: 640px) {
+    .ff-bestiary__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Error retry ──────────────────────────────────────────────── */
+.ff-bestiary__retry {
+    margin-left: var(--ff-spacing-md);
+    vertical-align: middle;
+}
+
+/* ── Pagination ───────────────────────────────────────────────── */
+.ff-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--ff-spacing-xs);
+    margin-top: var(--ff-spacing-xl);
+}
+
+.ff-pagination button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}

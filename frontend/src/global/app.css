@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* ── CSS Variables ────────────────────────────────────────────────── */
+:root {
+    --ff-blue-dark: #0a0e2a;
+    --ff-blue-mid: #1a2a6c;
+    --ff-blue-light: #2e4a9e;
+    --ff-white: #f0f0f0;
+    --ff-gold: #ffd700;
+    --ff-crystal: #7ec8e3;
+    --ff-red: #e84c4c;
+    --ff-green: #4caf6e;
+
+    --ff-bg: linear-gradient(180deg,
+            var(--ff-blue-dark) 0%,
+            var(--ff-blue-mid) 55%,
+            var(--ff-blue-light) 100%);
+
+    --ff-font: 'Press Start 2P', monospace;
+    --ff-font-size-sm: 8px;
+    --ff-font-size-base: 10px;
+    --ff-font-size-lg: 14px;
+    --ff-font-size-xl: 18px;
+
+    --ff-border: 3px double var(--ff-white);
+    --ff-border-inner: 1px solid rgba(255, 255, 255, 0.25);
+
+    --ff-spacing-xs: 4px;
+    --ff-spacing-sm: 8px;
+    --ff-spacing-md: 16px;
+    --ff-spacing-lg: 24px;
+    --ff-spacing-xl: 40px;
+
+    --ff-z-modal: 1000;
+    --ff-z-overlay: 900;
+    --ff-z-navbar: 800;
+
+    --ff-transition: all 0.18s ease;
+}
+
+/* ── Reset ────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--ff-font);
+    font-size: var(--ff-font-size-base);
+    background: var(--ff-bg);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--ff-white);
+    image-rendering: pixelated;
+    overflow-x: hidden;
+}
+
+/* ── Stars background ─────────────────────────────────────────────── */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255, 255, 255, 0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 80%, rgba(255, 255, 255, 0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 10%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 60%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 30%, rgba(255, 255, 255, 0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 15% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 90%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 40%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 70%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 90%, rgba(255, 255, 255, 0.4) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--ff-blue-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--ff-blue-light);
+    border: 1px solid var(--ff-crystal);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--ff-crystal);
+}
+
+/* ── Selection ────────────────────────────────────────────────────── */
+::selection {
+    background: rgba(255, 215, 0, 0.3);
+    color: var(--ff-white);
+}

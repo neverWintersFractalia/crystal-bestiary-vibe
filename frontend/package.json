@@ -1,0 +1,27 @@
+{
+    "name": "crystal-bestiary-frontend",
+    "version": "1.0.0",
+    "description": "Final Fantasy Crystal Bestiary & Party Manager — Stencil Web Components",
+    "scripts": {
+        "build": "stencil build",
+        "start": "stencil build --dev --watch --serve",
+        "test": "stencil test --spec",
+        "test.e2e": "stencil test --e2e",
+        "test.playwright": "playwright test",
+        "test.playwright.ui": "playwright test --ui",
+        "generate": "stencil generate"
+    },
+    "dependencies": {
+        "@stencil/core": "^4.22.0",
+        "@stencil/router": "1.0.1",
+        "simplex-noise": "^4.0.3"
+    },
+    "devDependencies": {
+        "typescript": "^5.4.5",
+        "@types/jest": "^29.5.12",
+        "jest": "^29.7.0",
+        "jest-cli": "^29.7.0",
+        "puppeteer": "^22.6.2",
+        "@playwright/test": "^1.44.0"
+    }
+}

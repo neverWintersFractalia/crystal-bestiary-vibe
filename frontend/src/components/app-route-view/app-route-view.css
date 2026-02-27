@@ -1,0 +1,5 @@
+/* Container for the single active route view */
+app-route-view {
+    display: block;
+    min-height: 0;
+}

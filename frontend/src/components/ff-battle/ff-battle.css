@@ -1,0 +1,164 @@
+/* ── Battle container with optional background ─────────────────── */
+.ff-battle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ff-spacing-lg);
+    padding: var(--ff-spacing-xl);
+    min-height: 70vh;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--ff-blue-dark);
+}
+
+.ff-battle__loading {
+    padding: var(--ff-spacing-xl) 0;
+}
+
+/* ── Title ─────────────────────────────────────────────────────── */
+.ff-battle__title {
+    font-family: var(--ff-font);
+    font-size: var(--ff-font-size-lg);
+    color: var(--ff-gold);
+    letter-spacing: 4px;
+    text-align: center;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+    z-index: 1;
+}
+
+/* ── Arena: two columns (heroes left, creatures right) ───────────── */
+.ff-battle__arena {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--ff-spacing-xl);
+    width: 100%;
+    max-width: 900px;
+    z-index: 1;
+}
+
+.ff-battle__side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ff-spacing-md);
+    align-items: center;
+    justify-content: center;
+}
+
+.ff-battle__heroes {
+    align-items: flex-end;
+}
+
+.ff-battle__creatures {
+    align-items: flex-start;
+}
+
+/* ── Single unit (hero or creature): stats above sprite ────────── */
+.ff-battle__unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ff-spacing-xs);
+    padding: var(--ff-spacing-sm);
+    min-width: 100px;
+    border: var(--ff-border);
+    background: rgba(10, 14, 42, 0.85);
+    animation: ff-battle-appear 0.4s ease-out both;
+}
+
+.ff-battle__unit-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    font-family: var(--ff-font);
+    font-size: 6px;
+    color: var(--ff-white);
+    letter-spacing: 0.5px;
+}
+
+.ff-battle__unit-stats span {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 2px 4px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ff-battle__unit-sprite {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.ff-battle__sprite-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.ff-battle__creature-svg,
+.ff-battle__creature-svg svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.ff-battle__creature-svg svg {
+    image-rendering: pixelated;
+}
+
+.ff-battle__unit-name {
+    font-size: 6px;
+    color: var(--ff-white);
+    letter-spacing: 1px;
+    text-align: center;
+    font-family: var(--ff-font);
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@keyframes ff-battle-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ── Empty state ────────────────────────────────────────────────── */
+.ff-battle__empty {
+    font-size: var(--ff-font-size-sm);
+    color: rgba(240, 240, 240, 0.6);
+    text-align: center;
+    letter-spacing: 1px;
+    z-index: 1;
+}
+
+/* ── Footer ────────────────────────────────────────────────────── */
+.ff-battle__footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ff-spacing-sm);
+    z-index: 1;
+}
+
+.ff-battle__back-btn {
+    letter-spacing: 1px;
+}
+
+.ff-battle__redirect-msg {
+    font-size: 6px;
+    color: var(--ff-crystal);
+    animation: ff-blink 1s step-start infinite;
+}

@@ -1,0 +1,33 @@
+# Routes
+# This file defines all application routes (Higher priority routes first)
+
+# --- Creatures ---
+GET     /api/creatures          controllers.CreatureController.list
+GET     /api/creatures/:id      controllers.CreatureController.get(id: Long)
+POST    /api/creatures          controllers.CreatureController.create
+PUT     /api/creatures/:id      controllers.CreatureController.update(id: Long)
+DELETE  /api/creatures/:id      controllers.CreatureController.delete(id: Long)
+
+# --- Characters ---
+GET     /api/characters         controllers.CharacterController.list
+GET     /api/characters/:id     controllers.CharacterController.get(id: Long)
+POST    /api/characters         controllers.CharacterController.create
+PUT     /api/characters/:id     controllers.CharacterController.update(id: Long)
+DELETE  /api/characters/:id     controllers.CharacterController.delete(id: Long)
+
+# --- Party ---
+GET     /api/party              controllers.PartyController.list
+POST    /api/party              controllers.PartyController.add
+PATCH   /api/party/:id/slot     controllers.PartyController.move(id: Long)
+DELETE  /api/party/:id          controllers.PartyController.remove(id: Long)
+
+# --- Party Slots ---
+GET     /api/party-slots         controllers.PartySlotController.list
+POST    /api/party-slots         controllers.PartySlotController.set
+DELETE  /api/party-slots/:slot   controllers.PartySlotController.remove(slot: Int)
+
+# --- Health check ---
+GET     /health                 controllers.HealthController.check
+
+# Map static resources from the /public folder to the /assets URL path
+GET     /assets/*file           controllers.Assets.versioned(path="/public", file: Asset)

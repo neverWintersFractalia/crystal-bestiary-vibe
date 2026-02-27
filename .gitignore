@@ -1,0 +1,29 @@
+# Backend
+backend/target/
+backend/project/target/
+backend/project/project/
+backend/*.db
+
+# Frontend
+frontend/node_modules/
+frontend/www/
+frontend/dist/
+frontend/loader/
+frontend/.stencil/
+
+# Playwright
+frontend/playwright-report/
+frontend/test-results/
+frontend/e2e/.auth/
+
+# Docker
+*.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/settings.json
+*.iml

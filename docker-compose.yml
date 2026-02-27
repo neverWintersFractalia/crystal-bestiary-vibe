@@ -1,0 +1,60 @@
+# Crystal Bestiary — Frontend + Backend
+# Red: ambos servicios están en crystal-net y se resuelven por nombre:
+#   - frontend → http://frontend:80 (interno)
+#   - backend  → http://backend:9000 (nginx del frontend hace proxy /api → backend:9000/api/)
+# El navegador accede a la app en http://localhost:3333; las peticiones /api las hace
+# al mismo origen y nginx las reenvía al backend por la red Docker.
+
+name: crystal-bestiary
+
+services:
+
+  # ── Backend: Play Framework / Scala ──────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: crystal-backend
+    restart: unless-stopped
+    environment:
+      APPLICATION_SECRET: "crystal-bestiary-dev-secret-changeme-in-prod"
+      DB_URL: "jdbc:sqlite:/data/crystal.db"
+    volumes:
+      - sqlite_data:/data
+    ports:
+      - "9000:9000"
+    networks:
+      crystal-net:
+        aliases:
+          - backend
+    healthcheck:
+      test: [ "CMD", "wget", "-qO-", "http://localhost:9000/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+  # ── Frontend: Stencil → nginx (proxy /api → backend:9000) ──────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: crystal-frontend
+    restart: unless-stopped
+    ports:
+      - "3333:80"
+    networks:
+      crystal-net:
+        aliases:
+          - frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  sqlite_data:
+    driver: local
+
+networks:
+  crystal-net:
+    driver: bridge
